@@ -45,7 +45,8 @@ export default function PropertyCard({
           onClick={() => toggle(property.slug)}
           aria-label={liked ? "Hapus dari favorit" : "Simpan ke favorit"}
           aria-pressed={liked}
-          className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur transition hover:scale-110"
+          // z-10 supaya tidak tertutup overlay link judul (after:inset-0).
+          className="absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur transition hover:scale-110"
         >
           <Heart
             className={`size-4 transition ${

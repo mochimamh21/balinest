@@ -66,7 +66,8 @@ export default function BookingCard({ property }: { property: Property }) {
   const ready = Boolean(checkIn && checkOut);
 
   return (
-    <aside className="rounded-card border border-line bg-card p-6 shadow-soft lg:sticky lg:top-28">
+    <aside // self-start wajib: tanpa itu grid item meregang penuh dan sticky tak berefek.
+      className="rounded-card border border-line bg-card p-6 shadow-soft lg:sticky lg:top-28 lg:self-start">
       <p className="font-serif text-3xl font-semibold">
         {formatIDR(property.pricePerNight)}
         <span className="font-sans text-base font-normal text-text-soft">
