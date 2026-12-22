@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# arsip untuk unggah manual ke Netlify
+/balinest-netlify.zip

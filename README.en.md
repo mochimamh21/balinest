@@ -28,6 +28,16 @@ Requires Node.js 20 or newer. No environment variables to set.
 
 ---
 
+## Deploying to Netlify
+
+The site is exported as static HTML (`output: "export"` in `next.config.ts`), so it runs on any static host with no Node server.
+
+**Manual upload.** Run `npm run build`, then drag the `out/` folder onto Netlify's deploy page. Nothing to configure.
+
+**Connect the repo.** Netlify reads `netlify.toml`: build command `npm run build`, publish directory `out`.
+
+---
+
 ## Features
 
 ### Cinematic hero
@@ -141,7 +151,8 @@ Design documents live in [`analisis-desain.md`](analisis-desain.md) (visual anal
 - **Avatars are drawn from name initials**, because there are no photos of people in the assets.
 - **Only three photos exist**, cycled across all ten properties. See the `PHOTOS` constant in `src/data/properties.ts`.
 - **Favourites are kept in memory only** and are lost on reload.
-- `/stays` sets `export const instant = false` because its contents depend entirely on the query string. With Cache Components enabled, `dynamicParams` is unavailable.
+- **`/stays` reads its filters on the client** through `useSearchParams` rather than server `searchParams`, so the page can be statically exported. The component sits inside a `<Suspense>` boundary.
+- **Image optimisation is off** (`images.unoptimized`), since it needs a Next server.
 
 ## Licence
 

@@ -1,0 +1,8 @@
+# Dipakai kalau repo ini dihubungkan langsung ke Netlify.
+# Untuk unggah manual, cukup seret isi folder `out/` (atau balinest-netlify.zip).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

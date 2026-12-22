@@ -37,8 +37,8 @@ const AMENITY_ICONS: Record<Amenity, LucideIcon> = {
   parking: Car,
 };
 
-// Slug di luar generateStaticParams selalu 404, jadi navigasinya tak perlu instan.
-export const instant = false;
+// Hanya slug dari generateStaticParams yang dibuat; sisanya 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return properties.map((p) => ({ slug: p.slug }));

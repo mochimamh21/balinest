@@ -28,6 +28,16 @@ Butuh Node.js 20 atau lebih baru. Tidak ada variabel lingkungan yang perlu diisi
 
 ---
 
+## Deploy ke Netlify
+
+Situs ini diekspor sebagai HTML statis (`output: "export"` di `next.config.ts`), jadi bisa ditaruh di hosting statis mana pun tanpa server Node.
+
+**Unggah manual.** Jalankan `npm run build`, lalu seret folder `out/` ke halaman deploy Netlify. Tidak ada pengaturan yang perlu diisi.
+
+**Hubungkan repo.** Netlify membaca `netlify.toml`: perintah build `npm run build`, folder publikasi `out`.
+
+---
+
 ## Fitur
 
 ### Hero sinematik
@@ -141,7 +151,8 @@ Dokumen desain ada di [`analisis-desain.md`](analisis-desain.md) (analisis visua
 - **Avatar dibuat dari inisial nama**, karena tidak ada aset foto orang.
 - **Hanya tersedia 3 foto**, dipakai bergilir untuk 10 properti. Lihat konstanta `PHOTOS` di `src/data/properties.ts`.
 - **Favorit hanya disimpan di memori** dan hilang saat halaman dimuat ulang.
-- `/stays` memakai `export const instant = false` karena isinya sepenuhnya bergantung pada query string. Dengan Cache Components aktif, `dynamicParams` tidak tersedia.
+- **Filter `/stays` dibaca di sisi klien** lewat `useSearchParams`, bukan dari `searchParams` server, supaya halaman itu ikut terekspor statis. Komponennya dibungkus `<Suspense>`.
+- **Optimasi gambar dimatikan** (`images.unoptimized`), karena tanpa server Next hal itu tidak tersedia.
 
 ## Lisensi
 
