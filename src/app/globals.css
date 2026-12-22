@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "react-day-picker/style.css";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-bg: #e9f2fa;
+  --color-bg-soft: #f6fbfe;
+  --color-card: #ffffff;
+  --color-text: #13293d;
+  --color-text-soft: #5a7489;
+  --color-accent: #2e9be0;
+  --color-accent-dk: #1b7cbd;
+  --color-ink: #0f2233;
+  --color-line: rgba(19, 41, 61, 0.12);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-display: var(--font-anton);
+
+  --radius-card: 16px;
+
+  --shadow-soft: 0 20px 50px rgba(19, 41, 61, 0.12);
+  --shadow-lift: 0 28px 60px rgba(19, 41, 61, 0.22);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+}
+
+@utility glass {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Kabut di tepi bawah hero — gradient beranimasi, tanpa file PNG. */
+@keyframes smoke-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(4%, -8px, 0) scaleY(1.12);
+  }
+}
+
+.smoke {
+  animation: smoke-drift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* react-day-picker agar senada dengan token */
+.rdp-root {
+  --rdp-accent-color: var(--color-accent);
+  --rdp-accent-background-color: rgba(46, 155, 224, 0.14);
+  --rdp-font-family: var(--font-inter), system-ui, sans-serif;
+  --rdp-day-height: 38px;
+  --rdp-day-width: 38px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+}
